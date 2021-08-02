@@ -50,12 +50,15 @@ The endpoint stands for wallet management as account management, ordering transa
 ## Account management requests
 ### New User registration
 
-New user registration request. Request fields:
+New user registration request. Request parameters:
 
-* phone(string): User’s phone number. Should contain at least 10 characters.
-* fullName(string): User’s full name(Surname, Name, Patronymic/Middle Name).
-* refCode(string): The referral code that user received if was invited.
-* codeRequest(object): Subrequest for number verification. Contains “phone” field that was mentioned above.
+Parameter | Type | Description
+------------ | ------------ | ------------
+phone | STRING | User’s phone number. Should contain at least 10 characters.
+fullName | STRING | User’s full name(Surname, Name, Patronymic/Middle Name).
+refCode | STRING | The referral code that user received if was invited.
+codeRequest | OBJECT | Subrequest for number verification. Contains “phone” field that was mentioned above.
+
 
 Request type and URL:
 ```
