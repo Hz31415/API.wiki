@@ -269,7 +269,7 @@ Response example:
  }
 }
 ```
-### Order cryptocurrency to sell
+### Order for cryptocurrency to sell
 The sell operation that follows after receiving transaction order.
 
 Request type and URL:
@@ -436,7 +436,7 @@ Response example:
 }
 ```
 
-### Selected cyptocurrency to dollar rate
+### Selected cyptocurrency to Zam rate
 Gets rate to Zam. Headers are described below.
 
 Request type and URL:
