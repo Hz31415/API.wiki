@@ -119,7 +119,7 @@ Response example:
      }
     }
 ```
-### Request for security agreement
+### Request for security agreements
 Security agreement for user to accept.
 
 Request type and URL:
