@@ -53,8 +53,13 @@ New user registration request. Request fields:
 * refCode(string): The referral code that user received if was invited.
 * codeRequest(object): Subrequest for number verification. Contains “phone” field that was mentioned above.
 
-Request example:
+Request type and URL:
+```
+POST https://zam.io/api/auth
+```
 
+Request example:
+```json
     {
       "phone": "0647744360",
       "fullName": "tempor laboris ipsum esse",
@@ -64,12 +69,12 @@ Request example:
        "phone": "62038729829242"
       }
     }
-    
+```    
 
 
 Response example:
 
-
+```json
     {
      "meta": 
      {
@@ -87,9 +92,15 @@ Response example:
       }
      }
     }
+```
 
 ### Password change
 Simple password change request.
+
+Request type and URL:
+```
+POST https://zam.io/api/auth/change
+```
 
 Request example:
 ```json
@@ -99,7 +110,7 @@ Request example:
     }
 ```
 Response example:
-
+```json
     {
      "meta": 
      {
@@ -107,10 +118,11 @@ Response example:
       "message": "Success"
      }
     }
+```
 ### Request for security agreement
 Security agreement for user to accept.
 
-Request example:
+Request type and URL:
 
 ```
  GET https://zam.io/api/auth/documents/:documentId
@@ -124,7 +136,7 @@ response need to change
 ### Delete account
 Request to delete authorized account.
 
-Request example:
+Request type and URL:
 ```
 DELETE https://zam.io/api/auth/delete
 ```
@@ -141,6 +153,11 @@ Response example:
 ```
 ### Generate private key
 Request for Zam wallet's private key generation
+
+Request type and URL:
+```
+POST https://zam.io/api/auth/privateKey
+```
 
 Requeste example:
 ```json
@@ -164,7 +181,13 @@ Request for authorization token. Contains 4 fields (all are string type):
 * deviceId: Device’s UUID
 * login: User’s login
 * password: Hash of user’s password
-Requeste example:
+
+Request type and URL:
+```
+POST https://zam.io/api/auth/token
+```
+
+Request example:
 ```json
 {
     "token": "irure ut eiusmod in",
@@ -196,7 +219,7 @@ Response example:
 
 Request for transaction order to buy/sell cryptocurrency. Headers of request are described below
 Here should be table
-Request example:
+Request type and URL:
 ```
 GET https://zam.io/api/order?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
@@ -217,6 +240,405 @@ Response example:
   "addressContractTo": "ex velit",
   "adressFrom": "ad",
   "currency": "officia ut deserunt ullamco"
+ }
+}
+```
+### Order for cryptocurrency buy
+The buy operation that follows after receiving transaction order.
+
+Request type and URL:
+```
+POST https://zam.io/api/order/purchase?priority=MEDIUM&blockchainTo=doadipisicing&addressContractTo=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "blockchainTo": "occaecat ea Duis cillum",
+  "addressTo": "culpa consequat",
+  "amount": "laboris irure amet",
+  "dateCreate": "quis elit non",
+  "order": "aute culpa",
+  "addressContractTo": "irure commodo Duis in",
+  "currency": "labore ut Ut anim"
+ }
+}
+```
+### Order cryptocurrency to sell
+The sell operation that follows after receiving transaction order.
+
+Request type and URL:
+```
+POST https://zam.io/api/order/sale?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
+```
+
+Request example:
+```json
+{
+    "spbPhone1": "dolore qui cillum",
+    "spbName1": "dolor nulla laboris esse do",
+    "visaCardNumber2": "dolore minim commodo",
+    "visaName2": "do fugiat",
+    "masterCardNumber3": "et nisi minim quis",
+    "masterName3": "irure",
+    "bankAccountPaymentAccount4": "ad",
+    "bankAccountBIK4": "dolor aliquip cillum exercitation",
+    "bankAccountName4": "quis"
+}
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "blockchainFrom": "non consequat",
+  "blockchainTo": "laboris aute velit",
+  "addressTo": "veniam magna sunt",
+  "amount": "veniam qui enim Excepteur",
+  "dateCreate": "deserunt aliquip",
+  "addressContractFrom": "est laboris aliqua ut do",
+  "addressContractTo": "ex velit",
+  "adressFrom": "ad",
+  "currency": "officia ut deserunt ullamco"
+ }
+}
+```
+## Enable/Disable external wallets
+
+### Enable external wallet
+
+Request for adding external wallet. Fields(all are string type):
+
+* blockchain (Required): Platform’s name of external wallet
+* addressContract: Wallet’s contract address
+* address (Required): Wallet’s address
+
+Request type and URL:
+```
+POST https://zam.io/api/otherCrypto
+```
+
+Request example:
+```json
+{
+ "blockchain": "officia laboris",
+ "addressContract": "proident in ut",
+ "adress": "et esse"
+}
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {}
+}
+```
+
+### Disable external wallet
+Request to disable external wallet. Headers are described below.
+
+Request type and URL:
+```
+DELETE https://zam.io/api/otherCrypto?blockchain=doadipisicing&addressContract=doadipisicing&address=doadipisicing
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {}
+}
+```
+
+## Request for rate information
+
+### Get top50 cryptocurrenies' information
+Request for top 50 crypto currencies with currency to Zam/dollar rate.
+
+Request type and URL:
+```
+GET https://zam.io/api/rate
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": [
+  {
+   "blockchain": "consequat fugiat",
+   "address": "quis eiusmod Duis nostrud dolore",
+   "currency": "ad nulla officia quis",
+   "rateToDollar": "sint officia consectetur sed",
+   "rateToZam": "ad Excepteur est",
+   "amount": "commodo id aliquip",
+   "dateRate": "adipisicing labore irure dolore",
+   "addressContract": "dolor"
+  },
+  {
+   "blockchain": "do nisi",
+   "address": "irure Lorem in in",
+   "currency": "esse anim consectetur in sit",
+   "rateToDollar": "quis officia aute",
+   "rateToZam": "irure voluptate pariatur",
+   "amount": "occaecat laborum aliqua amet Lorem",
+   "dateRate": "voluptate occ",
+   "addressContract": "Duis eiusmod"
+  }
+ ]
+}
+```
+
+### Selected cyptocurrency to dollar rate
+Gets rate to dollar. Headers are described below.
+
+Request type and URL:
+```
+GET https://zam.io/api/rate/dollar?currency=doadipisicing&blockchain=doadipisicing&addressContract=doadipisicing
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "blockchain": "sed non",
+  "address": "incididunt mollit",
+  "currency": "aliquip quis ut",
+  "rateToDollar": "eu ad",
+  "rateToZam": "commodo qui sint",
+  "amount": "sunt esse minim",
+  "dateRate": "Ut minim sunt Duis",
+  "addressContract": "n"
+ }
+}
+```
+
+### Selected cyptocurrency to dollar rate
+Gets rate to Zam. Headers are described below.
+
+Request type and URL:
+```
+GET https://zam.io/api/rate/zam?currency=doadipisicing&blockchain=doadipisicing&addressContract=do dipisicing
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "blockchain": "sed non",
+  "address": "incididunt mollit",
+  "currency": "aliquip quis ut",
+  "rateToDollar": "eu ad",
+  "rateToZam": "commodo qui sint",
+  "amount": "sunt esse minim",
+  "dateRate": "Ut minim sunt Duis",
+  "addressContract": "n"
+ }
+}
+```
+## Amount information
+
+### Balance check on all connected wallets
+Request for balance information on all enabled wallets.
+
+Request type and URL:
+```
+GET https://zam.io/api/amount
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": [
+  {
+   "blockchain": "consequat est et anim",
+   "address": "voluptate incididunt consectetur",
+   "currency": "et mollit deserunt",
+   "amount": "irure do non",
+   "addressContract": "do"
+  },
+  {
+   "blockchain": "eiusmod amet sed dolor",
+   "address": "magna do amet",
+   "currency": "labore",
+   "amount": "eu irure dolore magna",
+   "addressContract": "in esse aute"
+  }
+ ]
+}
+```
+
+## History
+
+### Transaction history for selected wallet
+
+Request type and URL:
+```
+GET https://zam.io/api/history
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": [
+  {
+   "blockchainFrom": "officia velit",
+   "blockchainTo": "Ut culpa mollit in",
+   "addressTo": "proident Lorem",
+   "amount": "cupidatat commodo dolor sed",
+   "commission": [
+    {
+     "paymentTransaction": "irure sed",
+     "commissionTransaction": "laborum irure molli"
+    },
+    {
+     "paymentTransaction": "minim",
+     "commissionTransaction": "esse consectetur fugiat officia ullamco"
+    }
+   ],
+   "dateCreate": "qui enim sunt culpa",
+   "dateConfirm": "amet est dolor veniam",
+   "addressContractFrom": "commodo",
+   "addressContractTo": "incididunt co",
+   "adressFrom": "incididunt irure",
+   "currency": "dolore in deserunt non"
+  },
+  {
+   "blockchainFrom": "in do",
+   "blockchainTo": "ut commodo ullamco",
+   "addressTo": "qui ut",
+   "amount": "do laborum tempor",
+   "commission": [
+    {
+     "paymentTransaction": "velit veniam aliquip nulla cupidatat",
+     "commissionTransaction": "laborum fugiat eu in"
+    },
+    {
+     "paymentTransaction": "Excepteur officia proident n",
+     "commissionTransaction": "culpa exercitation"
+    }
+   ],
+   "dateCreate": "ex laborum non magna labore",
+   "dateConfirm": "et sed",
+   "addressContractFrom": "in enim",
+   "addressContractTo": "ut non",
+   "adressFrom": "laboris",
+   "currency": "cupidatat sunt ex Lorem"
+  }
+ ]
+}
+```
+## Notifications management
+
+### Update notifications
+
+Request type and URL:
+```
+GET https://zam.io/api/notifications?offset=0&limit=10
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "notifications": [
+   {
+    "title": "Money purchase",
+    "text": "2.1 ETH were purchased to Your wallet (address ...), from address ... в 09:02:57 18.06.2021y.",
+    "date": "2020-10-05T10:04:07.666Z",
+    "read": true
+   },
+   {
+    "title": "Money purchase",
+    "text": "2.1 ETH were purchased to Your wallet (address ...), from address ... в 09:02:57 18.06.2021y.",
+    "date": "1947-04-26T15:41:07.646Z",
+    "read": true
+   }
+  ],
+  "pagination": {
+   "offset": 0,
+   "limit": 10,
+   "total": 100
+  }
+ }
+}
+```
+## Claculation request
+
+### Transaction information request
+Request to get approximate rate and cost of transaction. Headers are described below.
+
+Request type and URL:
+```
+GET https://zam.io/api/calculation?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
+```
+
+Response example:
+```json
+{
+ "meta": {
+  "status": "OK",
+  "message": "Success"
+ },
+ "data": {
+  "blockchainFrom": "ea",
+  "blockchainTo": "labore nostrud",
+  "addressTo": "laborum in",
+  "amount": "deserunt",
+  "commission": [
+   {
+    "paymentTransaction": "dolor dolore laboris",
+    "commissionTransaction": "in adipisicing"
+   },
+   {
+    "paymentTransaction": "amet Excepteur",
+    "commissionTransaction": "Duis amet"
+   }
+  ],
+  "dateActual": "enim est quis in",
+  "addressContractFrom": "cupidatat sit",
+  "addressContractTo": "dolor commodo proident dolore in",
+  "adressFrom": "do eu deserunt nostrud",
+  "currency": "in"
  }
 }
 ```
