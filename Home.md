@@ -354,7 +354,7 @@ Request type and URL:
 POST https://zam.io/api/order/purchase?priority=MEDIUM&blockchainTo=doadipisicing&addressContractTo=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
 
-Request parameters:
+Response parameters:
 
 Name | Type | Description
 ------------ | ------------ | ------------
@@ -386,6 +386,7 @@ Response example:
 ```
 ### Order for cryptocurrency sell
 The sell operation that follows after receiving transaction order.
+FPS - Fast Payment System
 
 Request type and URL:
 ```
@@ -406,6 +407,21 @@ Request example:
     "bankAccountName4": "quis"
 }
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+priority | STRING | Transaction priority (default value - MEDIUM, optional - TOP).
+blockchainFrom | STRING | Source platform name.
+blockchainTo | STRING | Destination platform name.
+addressTo | STRING | Destionation wallet address.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Order creation date:time.
+addressContractFrom | STRING | Contract adrress on source wallet.
+addressContractTo | STRING | Contract address on destiantion wallet.
+adressFrom | STRING | Soruce wallet address.
+currency | STRING | Cryptocurrency shortname.
 
 Response example:
 ```json
@@ -431,16 +447,20 @@ Response example:
 
 ### Enable external wallet
 
-Request for adding external wallet. Fields(all are string type):
-
-* blockchain (Required): Platform’s name of external wallet
-* addressContract: Wallet’s contract address
-* address (Required): Wallet’s address
+Request for adding external wallet.
 
 Request type and URL:
 ```
 POST https://zam.io/api/otherCrypto
 ```
+
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+addressContract | STRING | Wallet’s contract address.
+adress | STRING | Wallet's adress.
 
 Request example:
 ```json
@@ -464,6 +484,14 @@ Response example:
 
 ### Disable external wallet
 Request to disable external wallet. Headers are described below.
+
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+addressContract | STRING | Wallet’s contract address.
+adress | STRING | Wallet's adress.
 
 Request type and URL:
 ```
@@ -490,6 +518,20 @@ Request type and URL:
 ```
 GET https://zam.io/api/rate
 ```
+
+Response is an object array of currencies' describtions and rate data. Parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+address | STRING | Wallet's adress.
+currency | STRING | Cryptocurrency shortname.
+rateToDollar | STRING | Rate to dollar.
+rateToZam | STRING | Rate to Zam.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Date:time of exchange rate actualization.
+addressContract | STRING | Wallet’s contract address.
+
 
 Response example:
 ```json
@@ -526,10 +568,31 @@ Response example:
 ### Selected cyptocurrency to dollar rate
 Gets rate to dollar. Headers are described below.
 
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+currency | STRING | Cryptocurrency shortname.
+blockchain | STRING | Platform name.
+addressContract | STRING | Wallet’s contract address.
+
 Request type and URL:
 ```
 GET https://zam.io/api/rate/dollar?currency=doadipisicing&blockchain=doadipisicing&addressContract=doadipisicing
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+address | STRING | Wallet's adress.
+currency | STRING | Cryptocurrency shortname.
+rateToDollar | STRING | Rate to dollar.
+rateToZam | STRING | Rate to Zam.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Date:time of exchange rate actualization.
+addressContract | STRING | Wallet’s contract address.
 
 Response example:
 ```json
@@ -554,10 +617,31 @@ Response example:
 ### Selected cyptocurrency to Zam rate
 Gets rate to Zam. Headers are described below.
 
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+currency | STRING | Cryptocurrency shortname.
+blockchain | STRING | Platform name.
+addressContract | STRING | Wallet’s contract address.
+
 Request type and URL:
 ```
 GET https://zam.io/api/rate/zam?currency=doadipisicing&blockchain=doadipisicing&addressContract=do dipisicing
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+address | STRING | Wallet's adress.
+currency | STRING | Cryptocurrency shortname.
+rateToDollar | STRING | Rate to dollar.
+rateToZam | STRING | Rate to Zam.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Date:time of exchange rate actualization.
+addressContract | STRING | Wallet’s contract address.
 
 Response example:
 ```json
@@ -587,6 +671,18 @@ Request type and URL:
 ```
 GET https://zam.io/api/amount
 ```
+
+Request is an array of objects that describes wallet data. Parameters:
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchain | STRING | Platform name.
+address | STRING | Wallet's adress.
+currency | STRING | Cryptocurrency shortname.
+amount | STRING | Cryptrocurrency amount.
+addressContract | STRING | Wallet’s contract address.
 
 Response example:
 ```json
