@@ -16,8 +16,8 @@
     - [Update token](#update-token)
   - [Order requests](#order-requests)
     - [Request for transaction order generation](#request-for-transaction-order-generation)
-    - [Order for cruptocurrency buy](#order-for-cryptocurrency-buy)
-    - [Order for cruptocurrency sell](#order-for-cryptocurrency-sell)
+    - [Order for cryptocurrency buy](#order-for-cryptocurrency-buy)
+    - [Order for cryptocurrency sell](#order-for-cryptocurrency-sell)
   - [Enable/Disable external wallets](#enable/disable-external-wallets)
     - [Enable external wallet](#enable-external-wallet)
     - [Disableexternal wallet](#disable-external-wallet)
@@ -269,7 +269,7 @@ Response example:
  }
 }
 ```
-### Order for cryptocurrency to sell
+### Order for cryptocurrency sell
 The sell operation that follows after receiving transaction order.
 
 Request type and URL:
