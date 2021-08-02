@@ -2,6 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
+# ZAM.IO API
+
+
+
   - [General API Information](#general-api-information)
   - [HTTP Return Codes](#http-return-codes)
   - [Error Codes](#error-codes)
@@ -34,13 +38,13 @@
   - [Calculation requests](#calculation-requests)
     - [Transaction information request](#transaction-information-request)
 
-
-# ZAM.IO API
+# General API information
 The Zam.io API that serves for creating and managing Your wallet:
 * Registration and account management
 * Cryptocurrency buy/sell orders
 * Working with external wallets
 * Ability to update rate information
+
 # Wallet management API
 The endpoint stands for wallet management as account management, ordering transactions, adding/deleting external wallets and etc..
 ## Account management requests
