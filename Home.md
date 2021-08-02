@@ -192,7 +192,8 @@ Response example:
 ```
 
 ## Order requests
-###Request for transaction order generation
+### Request for transaction order generation
+
 Request for transaction order to buy/sell cryptocurrency. Headers of request are described below
 Here should be table
 Request example:
