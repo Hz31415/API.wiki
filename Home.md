@@ -9,7 +9,7 @@
   - [General API Information](#general-api-information)
   - [HTTP Return Codes](#http-return-codes)
   - [Error Codes](#error-codes)
-  - [General API Information](#general-api-information)
+  - [Common response parts](#common-response-parts)
 - [Wallet management API](#wallet-management-api)
   - [Account management requests](#account-management-requests)
     - [New user registration](#new-user-registration)
@@ -45,12 +45,25 @@ The Zam.io API that serves for creating and managing Your wallet:
 * Working with external wallets
 * Ability to update rate information
 
+# Common response parts
+
+The response always consist of two objects `meta` and 'data'.
+The `meta` object
+
 # Wallet management API
 The endpoint stands for wallet management as account management, ordering transactions, adding/deleting external wallets and etc..
 ## Account management requests
 ### New User registration
 
-New user registration request. Request parameters:
+New user registration request. 
+
+
+Request type and URL:
+```
+POST https://zam.io/api/auth
+```
+
+Request parameters:
 
 Parameter | Type | Description
 ------------ | ------------ | ------------
@@ -59,11 +72,6 @@ fullName | STRING | User’s full name(Surname, Name, Patronymic/Middle Name).
 refCode | STRING | The referral code that user received if was invited.
 codeRequest | OBJECT | Subrequest for number verification. Contains “phone” field that was mentioned above.
 
-
-Request type and URL:
-```
-POST https://zam.io/api/auth
-```
 
 Request example:
 ```json
