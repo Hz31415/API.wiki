@@ -602,7 +602,7 @@ Response example:
  }
 }
 ```
-## Claculation request
+## Claculation requests
 
 ### Transaction information request
 Request to get approximate rate and cost of transaction. Headers are described below.
