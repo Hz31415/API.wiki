@@ -47,8 +47,10 @@ The Zam.io API that serves for creating and managing Your wallet:
 
 # Common response parts
 
-The response always consist of two objects `meta` and 'data'.
-The `meta` object
+The response always consist of two objects `meta` and `data`.
+
+The `meta` object has two parameters `status` that could be `"OK"` or `"ERROR"` and `message` with status describtion values: `"SUCCESS"` `"Not found"` and etc..
+`data` object will contain either no object or response's payload.
 
 # Wallet management API
 The endpoint stands for wallet management as account management, ordering transactions, adding/deleting external wallets and etc..
@@ -65,7 +67,7 @@ POST https://zam.io/api/auth
 
 Request parameters:
 
-Parameter | Type | Description
+Name | Type | Description
 ------------ | ------------ | ------------
 phone | STRING | User’s phone number. Should contain at least 10 characters.
 fullName | STRING | User’s full name(Surname, Name, Patronymic/Middle Name).
@@ -85,6 +87,16 @@ Request example:
       }
     }
 ```    
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+passportMessage | STRING | Passport phrase.
+agreement | OBJECT | An `agreement` object that consist of parameters describet below.
+id | STRING | UUID of agreement document. Example: `173e4567-e89b-12d3-a456-426624174000`.
+name  | STRING | The agreement file name.
+url  | STRING | The agreement file's URL.
 
 
 Response example:
@@ -117,6 +129,13 @@ Request type and URL:
 POST https://zam.io/api/auth/change
 ```
 
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+oldPassword | STRING | Old password's hash.
+newPassword | STRING | New password's hash.
+
 Request example:
 ```json
     {
@@ -124,6 +143,7 @@ Request example:
      "newPassword": "sit laborum proident nisi do"
     }
 ```
+
 Response example:
 ```json
     {
@@ -178,6 +198,13 @@ Requeste example:
 ```json
 {}
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+privateKey | STRING | Zam wallet's private key.
+
 Response example:
 ```json
 {
@@ -191,16 +218,21 @@ Response example:
 }
 ```
 ### Update token
-Request for authorization token. Contains 4 fields (all are string type):
-* token: Last expired token
-* deviceId: Device’s UUID
-* login: User’s login
-* password: Hash of user’s password
+Request for authorization token. 
 
 Request type and URL:
 ```
 POST https://zam.io/api/auth/token
 ```
+
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+token | STRING | Last expired token.
+deviceId | STRING | Device’s UUID.
+login | STRING | User’s login.
+password | STRING | Hash of user’s password.
 
 Request example:
 ```json
@@ -211,6 +243,18 @@ Request example:
     "password": "in ut et"
 }
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+token | STRING | Last expired token.
+agreement | OBJECT | An object with three parameters described.
+id | STRING | UUID of agreement document. Example: `173e4567-e89b-12d3-a456-426624174000`.
+name  | STRING | The agreement file name.
+url  | STRING | The agreement file's URL.
+
+
 Response example:
 ```json
 {
@@ -234,10 +278,41 @@ Response example:
 
 Request for transaction order to buy/sell cryptocurrency. Headers of request are described below
 Here should be table
+
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+priority | STRING | Transaction priority (default value - MEDIUM, optional - TOP).
+blockchainFrom | STRING | Source platform name.
+blockchainTo | STRING | Destination platform name.
+addressContractFrom | STRING | Contract adrress on source wallet.
+addressContractTo | STRING | Contract address on destiantion wallet.
+adressFrom | STRING | Soruce wallet address.
+addressTo | STRING | Destionation wallet address.
+currency | STRING | Cryptocurrency shortname.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Order creation date:time.
+
 Request type and URL:
 ```
 GET https://zam.io/api/order?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
+
+Response parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchainFrom | STRING | Source platform name.
+blockchainTo | STRING | Destination platform name.
+addressTo | STRING | Destionation wallet address.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Order creation date:time.
+addressContractFrom | STRING | Contract adrress on source wallet.
+addressContractTo | STRING | Contract address on destiantion wallet.
+adressFrom | STRING | Soruce wallet address.
+currency | STRING | Cryptocurrency shortname.
+
 Response example:
 ```json
 {
@@ -261,10 +336,35 @@ Response example:
 ### Order for cryptocurrency buy
 The buy operation that follows after receiving transaction order.
 
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+priority | STRING | Transaction priority (default value - MEDIUM, optional - TOP).
+blockchainTo | STRING | Destination platform name.
+addressContractTo | STRING | Contract address on destiantion wallet.
+addressTo | STRING | Destionation wallet address.
+currency | STRING | Cryptocurrency shortname.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Order creation date:time.
+order | STRING | Reference to transaction order for payment.
+
 Request type and URL:
 ```
 POST https://zam.io/api/order/purchase?priority=MEDIUM&blockchainTo=doadipisicing&addressContractTo=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
+
+Request parameters:
+
+Name | Type | Description
+------------ | ------------ | ------------
+blockchainTo | STRING | Destination platform name.
+addressTo | STRING | Destionation wallet address.
+amount | STRING | Cryptrocurrency amount.
+dateCreate | STRING | Order creation date:time.
+order | STRING | Reference to transaction order for payment.
+addressContractTo | STRING | Contract address on destiantion wallet.
+currency | STRING | Cryptocurrency shortname.
 
 Response example:
 ```json
