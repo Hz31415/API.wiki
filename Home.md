@@ -162,7 +162,7 @@ Request type and URL:
 ```
  GET https://zam.io/api/auth/documents/:documentId
 ```
-The response returns security agreement file to.
+The response returns security agreement file to download.
 
 ### Delete account
 Request to delete authorized account.
