@@ -53,7 +53,7 @@ The `meta` object has two parameters `status` that could be `"OK"` or `"ERROR"` 
 `data` object will contain either no object or response's payload.
 
 # Wallet management API
-The endpoint stands for wallet management as account management, ordering transactions, adding/deleting external wallets and etc..
+The endpoint stands for wallet management as account administration, ordering transactions, adding/deleting external wallets and etc..
 ## Account management requests
 ### New User registration
 
@@ -162,12 +162,8 @@ Request type and URL:
 ```
  GET https://zam.io/api/auth/documents/:documentId
 ```
-Response example:
-```
-{
-response need to change
-}
-```
+The response returns security agreement file to.
+
 ### Delete account
 Request to delete authorized account.
 
@@ -191,12 +187,7 @@ Request for Zam wallet's private key generation
 
 Request type and URL:
 ```
-POST https://zam.io/api/auth/privateKey
-```
-
-Requeste example:
-```json
-{}
+GET https://zam.io/api/auth/privateKey
 ```
 
 Response parameters:
@@ -351,7 +342,7 @@ order | STRING | Reference to transaction order for payment.
 
 Request type and URL:
 ```
-POST https://zam.io/api/order/purchase?priority=MEDIUM&blockchainTo=doadipisicing&addressContractTo=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
+PUT https://zam.io/api/order/purchase?priority=MEDIUM&blockchainTo=doadipisicing&addressContractTo=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
 
 Response parameters:
@@ -390,7 +381,7 @@ FPS - Fast Payment System
 
 Request type and URL:
 ```
-POST https://zam.io/api/order/sale?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
+PUT https://zam.io/api/order/sale?priority=MEDIUM&blockchainFrom=doadipisicing&blockchainTo=doadipisicing&addressContractFrom=doadipisicing&addressContractTo=doadipisicing&adressFrom=doadipisicing&addressTo=doadipisicing&amount=doadipisicing&paymentRestrictionTransaction=doadipisicing
 ```
 
 Request example:
