@@ -76,7 +76,7 @@ codeRequest | OBJECT | Subrequest for number verification. Contains “phone” 
 
 
 Request example:
-```js
+```json
     {
       "phone": "0647744360",
       "fullName": "tempor laboris ipsum esse",
